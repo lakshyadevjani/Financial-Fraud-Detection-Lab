@@ -1,0 +1,77 @@
+name: Phase 1 integration
+on:
+  push:
+    branches: [main, security/phase-1-hardening, improvement/fraud-review-lab]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  model-reproducibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: fraud_model/requirements.txt
+      - run: python -m pip install -r fraud_model/requirements.txt
+      - run: python -m unittest discover -s fraud_model -p 'test_*.py' -v
+  mysql-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-disposable-root-password
+          MYSQL_DATABASE: phase1_bank
+          MYSQL_USER: ci_bank_app
+          MYSQL_PASSWORD: ci-disposable-app-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval 5s --health-timeout 5s --health-retries 30
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_NAME: phase1_bank
+      DB_USER: ci_bank_app
+      DB_PASSWORD: ci-disposable-app-password
+      BANK_TEST_DISPOSABLE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify PHP and mysqli
+        run: |
+          php -v
+          php -r 'if (!extension_loaded("mysqli") || !extension_loaded("mysqlnd")) exit(1);'
+      - name: PHP lint and helper tests
+        run: |
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+          php security_test.php
+          php fraud_test.php
+      - name: Prepare clean schema and test-only rollback trigger
+        env:
+          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
+          CI_ROOT: ci-disposable-root-password
+        run: |
+          docker exec -i -e MYSQL_PWD="$CI_ROOT" "$MYSQL_CONTAINER" mysql -uroot phase1_bank < capstonebank.sql
+          docker exec -i -e MYSQL_PWD="$CI_ROOT" "$MYSQL_CONTAINER" mysql -uroot phase1_bank <<'SQL'
+          REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'ci_bank_app'@'%';
+          GRANT SELECT, INSERT, UPDATE ON phase1_bank.* TO 'ci_bank_app'@'%';
+          DELIMITER //
+          CREATE TRIGGER ci_fail_history BEFORE INSERT ON history
+          FOR EACH ROW
+          BEGIN
+            IF NEW.amount = 13 THEN
+              SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'CI rollback test';
+            END IF;
+          END//
+          DELIMITER ;
+          SQL
+      - name: Test registration, transfer, rollback and concurrency
+        run: python3 bank_integration_test.py

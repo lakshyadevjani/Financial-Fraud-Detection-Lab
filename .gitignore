@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+*.dump
+*.sql
+!capstonebank.sql
+my.cnf.local
+
+__pycache__/
+.venv/
+*.py[cod]

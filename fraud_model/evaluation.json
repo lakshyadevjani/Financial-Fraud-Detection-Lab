@@ -1,0 +1,92 @@
+{
+  "dataset": "fictional transactions generated from seeded distributions",
+  "sklearn_version": "1.8.0",
+  "train_accounts": 350,
+  "validation_accounts": 150,
+  "test_accounts": 150,
+  "training_rows": 16335,
+  "validation": {
+    "transactions": 7008,
+    "fraud_cases": 168,
+    "prevalence": 0.023973,
+    "threshold": 0.023,
+    "precision": 0.089686,
+    "recall": 0.714286,
+    "f1": 0.159363,
+    "false_positive_rate": 0.17807,
+    "average_precision": 0.268073,
+    "roc_auc": 0.8392,
+    "accuracy": 0.819349,
+    "all_negative_accuracy": 0.976027,
+    "confusion": {
+      "tn": 5622,
+      "fp": 1218,
+      "fn": 48,
+      "tp": 120
+    }
+  },
+  "holdout": {
+    "transactions": 6759,
+    "fraud_cases": 159,
+    "prevalence": 0.023524,
+    "threshold": 0.023,
+    "precision": 0.088889,
+    "recall": 0.704403,
+    "f1": 0.157858,
+    "false_positive_rate": 0.173939,
+    "average_precision": 0.283098,
+    "roc_auc": 0.839891,
+    "accuracy": 0.823199,
+    "all_negative_accuracy": 0.976476,
+    "confusion": {
+      "tn": 5452,
+      "fp": 1148,
+      "fn": 47,
+      "tp": 112
+    }
+  },
+  "alternative_f1": {
+    "validation": {
+      "transactions": 7008,
+      "fraud_cases": 168,
+      "prevalence": 0.023973,
+      "threshold": 0.228571,
+      "precision": 0.412281,
+      "recall": 0.279762,
+      "f1": 0.333333,
+      "false_positive_rate": 0.009795,
+      "average_precision": 0.268073,
+      "roc_auc": 0.8392,
+      "accuracy": 0.973174,
+      "all_negative_accuracy": 0.976027,
+      "confusion": {
+        "tn": 6773,
+        "fp": 67,
+        "fn": 121,
+        "tp": 47
+      }
+    },
+    "holdout": {
+      "transactions": 6759,
+      "fraud_cases": 159,
+      "prevalence": 0.023524,
+      "threshold": 0.228571,
+      "precision": 0.402062,
+      "recall": 0.245283,
+      "f1": 0.304688,
+      "false_positive_rate": 0.008788,
+      "average_precision": 0.283098,
+      "roc_auc": 0.839891,
+      "accuracy": 0.973665,
+      "all_negative_accuracy": 0.976476,
+      "confusion": {
+        "tn": 6542,
+        "fp": 58,
+        "fn": 120,
+        "tp": 39
+      }
+    }
+  },
+  "threshold_selection": "Recall-first operating point: maximize validation precision subject to at least 70% validation recall. Also report validation-selected best-F1 alternative. No threshold is fitted to held-out labels.",
+  "limitations": "Synthetic distributions are not representative of real payment fraud. Scores are not calibrated real-world probabilities."
+}
