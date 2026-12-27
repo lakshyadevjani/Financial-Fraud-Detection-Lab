@@ -7,7 +7,7 @@ const HOSTED_NOTES = ['', 'Verify fictional authorization', 'Check transaction h
 const HOSTED_EXERCISES = [
     'routine'=>['label'=>'Routine payment to known recipient','payer'=>201,'payee'=>302,'amount'=>1250,'scenario'=>0],
     'unusual'=>['label'=>'Unusual payment to new recipient','payer'=>201,'payee'=>351,'amount'=>9800,'scenario'=>1],
-    'large-legitimate'=>['Large legitimate payment','payer'=>202,'payee'=>352,'amount'=>7500,'scenario'=>0],
+    'large-legitimate'=>['label'=>'Large legitimate payment','payer'=>202,'payee'=>352,'amount'=>7500,'scenario'=>0],
 ];
 // Keep every field bounded. Only fictional exercise codes and preset review choices are stored.
 function hosted_new_state(int $now): array {

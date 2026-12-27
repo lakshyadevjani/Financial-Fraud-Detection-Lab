@@ -3,6 +3,7 @@ declare(strict_types=1);
 require __DIR__.'/fraud.php';
 require __DIR__.'/hosted_state.php';
 function hosted_check(bool $condition,string $description):void {if(!$condition)throw new RuntimeException($description);}
+foreach(HOSTED_EXERCISES as $exercise) hosted_check(isset($exercise['label']) && is_string($exercise['label']) && $exercise['label']!=='','Visible exercise label');
 $key=str_repeat('k',48);$now=1769000000;$s=hosted_new_state($now);
 hosted_check(hosted_decode(hosted_sign($s,$key),$key,$now)===$s,'Cookie round trip');
 hosted_check(hosted_decode(hosted_sign($s,$key),str_repeat('x',48),$now)===null,'Wrong signing key');

@@ -75,6 +75,7 @@ class HostedTest(unittest.TestCase):
         self.assertIn("Review candidates</span><strong class=\"amber\">8", page)
         self.assertIn("HttpOnly", headers["Set-Cookie"])
         self.assertIn("SameSite=Strict", headers["Set-Cookie"])
+        self.assertIn("Large legitimate payment",page)
         self.assertIn("script-src 'none'", headers["Content-Security-Policy"])
         token = self.csrf(page)
         self.assertEqual(self.req(a, fields={"action":"exercise","exercise":"unusual"})[0],403)
