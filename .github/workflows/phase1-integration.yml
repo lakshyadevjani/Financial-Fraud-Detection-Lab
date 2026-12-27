@@ -75,3 +75,20 @@ jobs:
           SQL
       - name: Test registration, transfer, rollback and concurrency
         run: python3 bank_integration_test.py
+  hosted-fraud:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP hosted state regression
+        run: |
+          php hosted_state_test.php
+          python3 hosted_integration_test.py
+      - name: Build the exact hosted release image
+        run: docker build -t fraud-review-ci .
+      - name: Verify public webroot and HTTP workflows inside container
+        run: |
+          docker run -d --rm --name fraud-review-ci -p 127.0.0.1:10000:10000 -e APP_HTTPS=0 -e FRAUD_SESSION_KEY=ci-disposable-only-012345678901234567890123456789 fraud-review-ci
+          trap 'docker logs fraud-review-ci; docker stop fraud-review-ci' EXIT
+          HOSTED_TEST_URL=http://127.0.0.1:10000 python3 hosted_integration_test.py
+          curl --fail --silent http://127.0.0.1:10000/fraud.css > /dev/null

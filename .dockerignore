@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!FraudLab.php
+!fraud.php
+!security.php
+!hosted_state.php
+!hosted_bootstrap.php
+!fraud.css
+!fraud_model/
+!fraud_model/model.json
+!fraud_model/demo.json
+!fraud_model/evaluation.json
+!hosted/
+!hosted/index.php
+!hosted/health.php
+!hosted/apache.conf

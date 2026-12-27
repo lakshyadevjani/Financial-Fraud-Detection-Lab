@@ -9,3 +9,7 @@
 7. Review the holdout confusion counts. Discuss the trade-off between missed fraud and false positives. Never claim that a flag means proven fraud.
 
 No real activity is initiated by the model or synthetic generator.
+
+## Hosted version
+
+Open the hosted PHP lab without an account. Select a fictional transfer exercise and submit it. The next row uses the same model and earlier-only transaction features; compare its score and evidence, and save a preset note with the Investigating status. A reset restores the 26-row fixture. The guest cookie is non-durable and expires in one hour; local MySQL registration, balances and transfer functionality remain intentionally inaccessible from the hosted service.

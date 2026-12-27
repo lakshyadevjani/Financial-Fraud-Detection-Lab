@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: lakshya-fraud-review
+    runtime: docker
+    plan: free
+    branch: main
+    healthCheckPath: /health.php
+    envVars:
+      - key: FRAUD_SESSION_KEY
+        generateValue: true
+      - key: APP_HTTPS
+        value: "1"
