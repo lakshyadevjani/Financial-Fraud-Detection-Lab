@@ -59,7 +59,8 @@ class HostedTest(unittest.TestCase):
             with client.open(req, timeout=8) as res:
                 return res.status, res.read().decode(), res.headers, res.url
         except urllib.error.HTTPError as err:
-            return err.code, err.read().decode(), err.headers, err.url
+            with err:
+                return err.code, err.read().decode(), err.headers, err.url
 
     @staticmethod
     def csrf(body):
